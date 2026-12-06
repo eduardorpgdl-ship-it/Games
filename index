@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juegos Interactivos - Contraloría del Estado | Gobierno de Jalisco</title>
+    <!-- Tailwind CSS para diseño responsivo y moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconografía limpia -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        jalisco: {
+                            slate: '#4F5B66',
+                            dark: '#374151',
+                            light: '#F8FAFC',
+                            accent: '#B91C1C',
+                            gold: '#D97706',
+                            teal: '#0F766E'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between selection:bg-slate-700 selection:text-white">
+
+    <!-- =====================================================================
+         ENCABEZADO INSTITUCIONAL CON LOGOTIPO CENTRADO ARRIBA
+         ===================================================================== -->
+    <header class="w-full bg-white border-b border-slate-200/80 shadow-sm pt-6 pb-5 px-4 sm:px-6">
+        <div class="max-w-5xl mx-auto flex flex-col items-center justify-center relative">
+            
+            <!-- Contenedor del Logotipo Centrado -->
+            <!-- Nota: Si deseas usar tu archivo de imagen local (ej. logo.png), puedes reemplazar el SVG por:
+                 <img src="logo.png" alt="Contraloría del Estado - Gobierno de Jalisco" class="h-20 sm:h-24 w-auto object-contain"> -->
+            <div class="bg-[#FDFDFB] border border-slate-200/90 rounded-2xl px-6 py-4 shadow-sm flex items-center justify-center transition-transform duration-300 hover:scale-[1.01]">
+                <svg class="h-16 sm:h-20 md:h-24 w-auto" viewBox="0 0 540 165" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Contraloría del Estado - Gobierno de Jalisco">
+                    <!-- Grupo del Escudo de Jalisco en Gris Institucional (#4F5B66) -->
+                    <g stroke="#4F5B66" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- Yelmo superior y penacho -->
+                        <path d="M108 26 C100 18, 102 8, 114 8 C124 8, 128 17, 138 17 C144 17, 148 14, 150 12 C152 21, 145 30, 134 30 C128 30, 124 27, 120 26" stroke-width="4.5" fill="none"/>
+                        <!-- Cruz dentro del penacho -->
+                        <path d="M114 13 V21 M110 17 H118" stroke-width="3"/>
+                        <!-- Casco / Yelmo -->
+                        <path d="M98 40 C98 29, 128 29, 128 40 V48 C128 57, 113 62, 113 62 C113 62, 98 57, 98 48 Z" stroke-width="4.5" fill="#FDFDFB"/>
+                        <path d="M94 40 H132" stroke-width="4.5"/>
+                        <path d="M106 40 V55 M113 40 V58 M120 40 V55" stroke-width="3"/>
+                        
+                        <!-- Lambrequines Izquierdos (Volutas ornamentales) -->
+                        <path d="M84 58 C60 44, 34 62, 42 88 C48 108, 76 112, 74 132 C72 146, 54 148, 48 136" stroke-width="4.5" fill="none"/>
+                        <path d="M84 70 C66 58, 48 72, 54 90 C59 104, 82 108, 82 128 C82 148, 60 156, 44 146" stroke-width="4.5" fill="none"/>
+                        
+                        <!-- Lambrequines Derechos (Volutas ornamentales) -->
+                        <path d="M142 58 C166 44, 192 62, 184 88 C178 108, 150 112, 152 132 C154 146, 172 148, 178 136" stroke-width="4.5" fill="none"/>
+                        <path d="M142 70 C160 58, 178 72, 172 90 C167 104, 144 108, 144 128 C144 148, 166 156, 182 146" stroke-width="4.5" fill="none"/>
+
+                        <!-- Blason / Escudo Central -->
+                        <path d="M84 62 H142 V112 C142 134, 113 148, 113 148 C113 148, 84 134, 84 112 V62 Z" stroke-width="4.5" fill="#FDFDFB"/>
+                        
+                        <!-- Árbol (Sabino) en el centro del escudo -->
+                        <path d="M113 96 V132 M107 132 H119" stroke-width="4.5"/>
+                        <path d="M101 94 C94 94, 92 85, 99 81 C98 73, 107 69, 113 73 C119 69, 128 73, 127 81 C134 85, 132 94, 125 94 Z" fill="#4F5B66" stroke="none"/>
+                        
+                        <!-- Leones rampantes afrontados al árbol -->
+                        <!-- León izquierdo -->
+                        <path d="M95 130 L98 116 L94 108 M98 116 L105 110 M98 122 L104 128 M95 106 C93 106, 93 102, 96 102 C99 102, 99 106, 97 106" stroke-width="3.5"/>
+                        <!-- León derecho -->
+                        <path d="M131 130 L128 116 L132 108 M128 116 L121 110 M128 122 L122 128 M131 106 C133 106, 133 102, 130 102 C127 102, 127 106, 129 106" stroke-width="3.5"/>
+                    </g>
+
+                    <!-- Línea Vertical Divisoria -->
+                    <line x1="212" y1="36" x2="212" y2="132" stroke="#4F5B66" stroke-width="2.5" stroke-linecap="round"/>
+
+                    <!-- Tipografía Institucional -->
+                    <text x="234" y="74" fill="#4F5B66" font-family="'Inter', sans-serif" font-weight="800" font-size="33" letter-spacing="-0.02em">Contraloría</text>
+                    <text x="234" y="108" fill="#4F5B66" font-family="'Inter', sans-serif" font-weight="800" font-size="33" letter-spacing="-0.02em">del Estado</text>
+                    <text x="235" y="131" fill="#4F5B66" font-family="'Inter', sans-serif" font-weight="600" font-size="13.5" letter-spacing="0.16em">GOBIERNO DE JALISCO</text>
+                </svg>
+            </div>
+
+            <!-- Botón discreto para configurar las URLs directamente desde la interfaz -->
+            <button id="openConfigBtn" type="button" title="Configurar enlaces de los juegos" class="mt-4 sm:mt-0 sm:absolute sm:right-0 sm:top-1/2 sm:-translate-y-1/2 inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200/80 hover:text-slate-900 rounded-xl border border-slate-200 transition-colors">
+                <i class="fa-solid fa-link text-slate-500"></i>
+                <span>Configurar enlaces</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         CONTENIDO PRINCIPAL: SELECCIÓN DE LOS 3 JUEGOS
+         ===================================================================== -->
+    <main class="flex-grow flex flex-col items-center justify-center px-4 sm:px-6 py-10 sm:py-14">
+        <div class="max-w-5xl w-full mx-auto">
+            
+            <!-- Título y descripción breve -->
+            <div class="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+                <span class="inline-block px-3 py-1 mb-3 text-xs font-semibold tracking-wider uppercase text-slate-600 bg-slate-200/70 rounded-full">
+                    Actividades Lúdicas e Interactivas
+                </span>
+                <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-800 tracking-tight">
+                    Selecciona un juego para comenzar
+                </h1>
+                <p class="mt-2.5 text-sm sm:text-base text-slate-500">
+                    Haz clic en cualquiera de los siguientes recuadros para ingresar a la actividad correspondiente.
+                </p>
+            </div>
+
+            <!-- GRID DE 3 RECUADROS INTERACTIVOS -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                
+                <!-- =========================================================
+                     RECUADRO 1: MEMORAMA
+                     Edita el atributo href abajo con tu dirección web real
+                     ========================================================= -->
+                <a id="card-game-1" href="#juego1" data-game-index="0"
+                   class="game-card group relative bg-white rounded-3xl p-7 sm:p-8 border-2 border-slate-200/90 shadow-sm hover:shadow-xl hover:border-teal-600 transition-all duration-300 flex flex-col items-center text-center hover:-translate-y-1.5 focus:outline-none focus:ring-4 focus:ring-teal-500/20">
+                    
+                    <!-- Etiqueta numérica -->
+                    <span class="absolute top-4 right-4 text-xs font-bold text-slate-400 group-hover:text-teal-600 transition-colors">
+                        01
+                    </span>
+
+                    <!-- Icono ilustrativo -->
+                    <div class="w-20 h-20 rounded-2xl bg-teal-50 text-teal-700 group-hover:bg-teal-600 group-hover:text-white flex items-center justify-center text-3xl mb-6 transition-colors duration-300 shadow-inner">
+                        <i class="fa-solid fa-puzzle-piece"></i>
+                    </div>
+
+                    <!-- Nombre del Juego -->
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-800 group-hover:text-teal-700 transition-colors mb-2">
+                        Memorama
+                    </h2>
+
+                    <!-- Descripción corta -->
+                    <p class="text-sm text-slate-500 mb-6 flex-grow">
+                        Pon a prueba tu memoria y concentración encontrando todos los pares correctos.
+                    </p>
+
+                    <!-- Botón visual de acción -->
+                    <div class="w-full py-3 px-4 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm group-hover:bg-teal-600 group-hover:text-white transition-colors duration-300 flex items-center justify-center gap-2">
+                        <span>Jugar ahora</span>
+                        <i class="fa-solid fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1"></i>
+                    </div>
+                </a>
+
+                <!-- =========================================================
+                     RECUADRO 2: MÁXIMA VELOCIDAD
+                     Edita el atributo href abajo con tu dirección web real
+                     ========================================================= -->
+                <a id="card-game-2" href="#juego2" data-game-index="1"
+                   class="game-card group relative bg-white rounded-3xl p-7 sm:p-8 border-2 border-slate-200/90 shadow-sm hover:shadow-xl hover:border-amber-600 transition-all duration-300 flex flex-col items-center text-center hover:-translate-y-1.5 focus:outline-none focus:ring-4 focus:ring-amber-500/20">
+                    
+                    <!-- Etiqueta numérica -->
+                    <span class="absolute top-4 right-4 text-xs font-bold text-slate-400 group-hover:text-amber-600 transition-colors">
+                        02
+                    </span>
+
+                    <!-- Icono ilustrativo -->
+                    <div class="w-20 h-20 rounded-2xl bg-amber-50 text-amber-600 group-hover:bg-amber-600 group-hover:text-white flex items-center justify-center text-3xl mb-6 transition-colors duration-300 shadow-inner">
+                        <i class="fa-solid fa-gauge-high"></i>
+                    </div>
+
+                    <!-- Nombre del Juego -->
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-800 group-hover:text-amber-700 transition-colors mb-2">
+                        Máxima Velocidad
+                    </h2>
+
+                    <!-- Descripción corta -->
+                    <p class="text-sm text-slate-500 mb-6 flex-grow">
+                        Demuestra tu agilidad mental y rapidez respondiendo antes de que se agote el tiempo.
+                    </p>
+
+                    <!-- Botón visual de acción -->
+                    <div class="w-full py-3 px-4 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm group-hover:bg-amber-600 group-hover:text-white transition-colors duration-300 flex items-center justify-center gap-2">
+                        <span>Jugar ahora</span>
+                        <i class="fa-solid fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1"></i>
+                    </div>
+                </a>
+
+                <!-- =========================================================
+                     RECUADRO 3: MEMORAMA
+                     Edita el atributo href abajo con tu dirección web real
+                     ========================================================= -->
+                <a id="card-game-3" href="#juego3" data-game-index="2"
+                   class="game-card group relative bg-white rounded-3xl p-7 sm:p-8 border-2 border-slate-200/90 shadow-sm hover:shadow-xl hover:border-slate-700 transition-all duration-300 flex flex-col items-center text-center hover:-translate-y-1.5 focus:outline-none focus:ring-4 focus:ring-slate-500/20">
+                    
+                    <!-- Etiqueta numérica -->
+                    <span class="absolute top-4 right-4 text-xs font-bold text-slate-400 group-hover:text-slate-700 transition-colors">
+                        03
+                    </span>
+
+                    <!-- Icono ilustrativo -->
+                    <div class="w-20 h-20 rounded-2xl bg-slate-100 text-slate-700 group-hover:bg-slate-700 group-hover:text-white flex items-center justify-center text-3xl mb-6 transition-colors duration-300 shadow-inner">
+                        <i class="fa-solid fa-clone"></i>
+                    </div>
+
+                    <!-- Nombre del Juego -->
+                    <h2 class="text-xl sm:text-2xl font-bold text-slate-800 group-hover:text-slate-900 transition-colors mb-2">
+                        Memorama
+                    </h2>
+
+                    <!-- Descripción corta -->
+                    <p class="text-sm text-slate-500 mb-6 flex-grow">
+                        Segunda edición de tarjetas para reforzar conocimientos de forma dinámica y divertida.
+                    </p>
+
+                    <!-- Botón visual de acción -->
+                    <div class="w-full py-3 px-4 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm group-hover:bg-slate-700 group-hover:text-white transition-colors duration-300 flex items-center justify-center gap-2">
+                        <span>Jugar ahora</span>
+                        <i class="fa-solid fa-arrow-right text-xs transition-transform duration-300 group-hover:translate-x-1"></i>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- =====================================================================
+         PIE DE PÁGINA INSTITUCIONAL
+         ===================================================================== -->
+    <footer class="w-full bg-white border-t border-slate-200/80 py-5 px-4 text-center text-xs text-slate-500">
+        <p class="font-medium text-slate-600">Contraloría del Estado · Gobierno de Jalisco</p>
+        <p class="mt-1">Portal de Actividades Interactivas</p>
+    </footer>
+
+    <!-- =====================================================================
+         MODAL DE CONFIGURACIÓN DE ENLACES Y NOTIFICACIONES (SIN ALERT)
+         ===================================================================== -->
+    <div id="configModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 transform transition-all">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-slate-600"></i>
+                    <span>Direcciones Web de los Juegos</span>
+                </h3>
+                <button id="closeModalBtn" type="button" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            
+            <form id="urlsForm" class="mt-4 space-y-4">
+                <div>
+                    <label for="urlInput1" class="block text-xs font-semibold text-slate-700 mb-1">1. URL para Memorama</label>
+                    <input type="text" id="urlInput1" placeholder="https://ejemplo.com/memorama-1"
+                           class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20">
+                </div>
+                <div>
+                    <label for="urlInput2" class="block text-xs font-semibold text-slate-700 mb-1">2. URL para Máxima Velocidad</label>
+                    <input type="text" id="urlInput2" placeholder="https://ejemplo.com/maxima-velocidad"
+                           class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-500/20">
+                </div>
+                <div>
+                    <label for="urlInput3" class="block text-xs font-semibold text-slate-700 mb-1">3. URL para Memorama</label>
+                    <input type="text" id="urlInput3" placeholder="https://ejemplo.com/memorama-2"
+                           class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:border-slate-700 focus:ring-2 focus:ring-slate-500/20">
+                </div>
+
+                <div class="flex items-center gap-2 pt-1">
+                    <input type="checkbox" id="openNewTabCheck" class="rounded border-slate-300 text-slate-700 focus:ring-slate-600">
+                    <label for="openNewTabCheck" class="text-xs text-slate-600">Abrir enlaces en una pestaña nueva</label>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                    <button type="button" id="cancelModalBtn" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition-colors">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="px-4 py-2 text-xs font-semibold text-white bg-slate-800 hover:bg-slate-700 rounded-xl shadow-sm transition-colors">
+                        Guardar direcciones
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Mensaje flotante (Toast) para informar al usuario cuando aún no se configura una URL real -->
+    <div id="toastMessage" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-800 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-start gap-3 transition-all">
+        <i class="fa-solid fa-circle-info text-amber-400 mt-0.5"></i>
+        <div class="text-xs leading-relaxed">
+            <p class="font-semibold text-white" id="toastTitle">Enlace de demostración</p>
+            <p class="text-slate-300 mt-0.5" id="toastBody">Haz clic en "Configurar enlaces" arriba a la derecha o edita el código HTML para asignar la URL de destino.</p>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         LÓGICA JAVASCRIPT PARA GESTIONAR ENLACES Y MODAL
+         ===================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Configuración por defecto de las URLs (puedes modificarlas directamente aquí también)
+            const defaultUrls = [
+                '#juego1', // URL 1: Memorama
+                '#juego2', // URL 2: Máxima Velocidad
+                '#juego3'  // URL 3: Memorama
+            ];
+
+            const cards = [
+                document.getElementById('card-game-1'),
+                document.getElementById('card-game-2'),
+                document.getElementById('card-game-3')
+            ];
+
+            const configModal = document.getElementById('configModal');
+            const openConfigBtn = document.getElementById('openConfigBtn');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            const cancelModalBtn = document.getElementById('cancelModalBtn');
+            const urlsForm = document.getElementById('urlsForm');
+            const openNewTabCheck = document.getElementById('openNewTabCheck');
+            const inputs = [
+                document.getElementById('urlInput1'),
+                document.getElementById('urlInput2'),
+                document.getElementById('urlInput3')
+            ];
+
+            const toastMessage = document.getElementById('toastMessage');
+            const toastTitle = document.getElementById('toastTitle');
+            const toastBody = document.getElementById('toastBody');
+            let toastTimeout;
+
+            // Cargar enlaces guardados en localStorage si existen
+            function loadSavedConfig() {
+                try {
+                    const savedUrls = JSON.parse(localStorage.getItem('contraloria_juegos_urls'));
+                    const savedNewTab = localStorage.getItem('contraloria_juegos_newtab') === 'true';
+
+                    openNewTabCheck.checked = savedNewTab;
+
+                    cards.forEach((card, index) => {
+                        const url = (savedUrls && savedUrls[index]) ? savedUrls[index] : card.getAttribute('href') || defaultUrls[index];
+                        card.setAttribute('href', url);
+                        inputs[index].value = url.startsWith('#juego') ? '' : url;
+
+                        if (savedNewTab && !url.startsWith('#')) {
+                            card.setAttribute('target', '_blank');
+                            card.setAttribute('rel', 'noopener noreferrer');
+                        } else {
+                            card.removeAttribute('target');
+                            card.removeAttribute('rel');
+                        }
+                    });
+                } catch (e) {
+                    console.warn('No se pudo acceder al almacenamiento local:', e);
+                }
+            }
+
+            // Mostrar notificación amigable sin usar alert()
+            function showToast(title, body) {
+                toastTitle.textContent = title;
+                toastBody.textContent = body;
+                toastMessage.classList.remove('hidden');
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toastMessage.classList.add('hidden');
+                }, 4500);
+            }
+
+            // Interceptar clic si el enlace sigue siendo el placeholder (#juego1, etc.)
+            cards.forEach((card, index) => {
+                card.addEventListener('click', (e) => {
+                    const currentHref = card.getAttribute('href');
+                    if (!currentHref || currentHref.startsWith('#juego')) {
+                        e.preventDefault();
+                        const gameTitle = card.querySelector('h2').textContent.trim();
+                        showToast(
+                            `Destino pendiente para "${gameTitle}"`,
+                            'Usa el botón "Configurar enlaces" en la parte superior para asignar su dirección web.'
+                        );
+                    }
+                });
+            });
+
+            // Abrir y cerrar modal
+            function openModal() {
+                configModal.classList.remove('hidden');
+                configModal.classList.add('flex');
+            }
+
+            function closeModal() {
+                configModal.classList.add('hidden');
+                configModal.classList.remove('flex');
+            }
+
+            openConfigBtn.addEventListener('click', openModal);
+            closeModalBtn.addEventListener('click', closeModal);
+            cancelModalBtn.addEventListener('click', closeModal);
+
+            configModal.addEventListener('click', (e) => {
+                if (e.target === configModal) closeModal();
+            });
+
+            // Guardar nuevas direcciones web
+            urlsForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const updatedUrls = inputs.map((input, idx) => {
+                    let val = input.value.trim();
+                    if (!val) return defaultUrls[idx];
+                    // Agregar https:// automáticamente si el usuario escribe solo www.ejemplo.com
+                    if (!val.startsWith('http://') && !val.startsWith('https://') && !val.startsWith('/') && !val.startsWith('#')) {
+                        val = 'https://' + val;
+                    }
+                    return val;
+                });
+
+                const openInNewTab = openNewTabCheck.checked;
+
+                try {
+                    localStorage.setItem('contraloria_juegos_urls', JSON.stringify(updatedUrls));
+                    localStorage.setItem('contraloria_juegos_newtab', openInNewTab);
+                } catch (err) {
+                    console.warn('No se pudo guardar en localStorage:', err);
+                }
+
+                cards.forEach((card, idx) => {
+                    card.setAttribute('href', updatedUrls[idx]);
+                    if (openInNewTab && !updatedUrls[idx].startsWith('#')) {
+                        card.setAttribute('target', '_blank');
+                        card.setAttribute('rel', 'noopener noreferrer');
+                    } else {
+                        card.removeAttribute('target');
+                        card.removeAttribute('rel');
+                    }
+                });
